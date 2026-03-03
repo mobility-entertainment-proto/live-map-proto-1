@@ -1,0 +1,101 @@
+/* live-map-proto-1 / public/style.css */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Consolas', 'Courier New', monospace;
+  background: #1a1a2e;
+}
+
+/* ── マップ ── */
+#map {
+  width: 100%; height: 100%;
+}
+
+/* ── ローディング ── */
+#loading {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(4, 4, 20, 0.92);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: #66ccff;
+}
+#loading.hidden { display: none; }
+#loading .icon  { font-size: 40px; margin-bottom: 16px; }
+#loading .msg   { font-size: 15px; letter-spacing: 2px; }
+#loading .sub   { font-size: 11px; color: #445; margin-top: 8px; }
+
+/* ── 会場情報パネル（下部スライドアップ）── */
+#info-panel {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  background: rgba(4, 4, 20, 0.97);
+  border-top: 2px solid #2a2a4a;
+  padding: 14px 16px 22px;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+#info-panel.visible { transform: translateY(0); }
+
+#info-panel .badge {
+  font-size: 10px; color: #f44;
+  letter-spacing: 2px; margin-bottom: 6px;
+}
+#info-panel .artist {
+  font-size: clamp(15px, 4vw, 20px);
+  font-weight: bold; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#info-panel .venue  { font-size: 12px; color: #aab; margin-top: 3px; }
+#info-panel .date   { font-size: 12px; color: #667; margin-top: 3px; }
+#info-panel .event-name {
+  font-size: 10px; color: #445; margin-top: 6px;
+}
+#info-panel .row {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 12px;
+}
+#info-panel .ticket-btn {
+  padding: 10px 14px; background: #e63946;
+  border-radius: 8px; color: #fff;
+  font-size: 12px; font-weight: bold;
+  text-decoration: none; white-space: nowrap;
+  flex-shrink: 0; touch-action: manipulation;
+}
+#info-panel .ticket-btn:hover { background: #c1121f; }
+
+/* ── YouTubeプレイヤー ── */
+#yt-container {
+  position: fixed; right: 0; z-index: 31;
+  width: min(280px, 55vw);
+  aspect-ratio: 16 / 9;
+  display: none; background: #000;
+}
+#yt-container.visible { display: block; }
+
+/* ── Leaflet カスタム ── */
+.lm-dist-tooltip {
+  background: rgba(4, 8, 24, 0.88) !important;
+  border: 1px solid #334 !important;
+  color: #66ccff !important;
+  font-family: 'Consolas', monospace !important;
+  font-size: 11px !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+.lm-dist-tooltip::before { display: none !important; }
+
+/* ── ユーザー位置パルス ── */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0   rgba(74,158,255,.7); }
+  70%  { box-shadow: 0 0 0 14px rgba(74,158,255,0);  }
+  100% { box-shadow: 0 0 0 0   rgba(74,158,255,0);   }
+}
+.user-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #4a9eff; border: 3px solid #fff;
+  animation: pulse 2s ease-out infinite;
+}

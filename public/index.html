@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Live Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 地図 -->
+<div id="map"></div>
+
+<!-- ローディング -->
+<div id="loading">
+  <div class="icon">📍</div>
+  <div class="msg">起動中...</div>
+  <div class="sub">http://localhost:3001</div>
+</div>
+
+<!-- 会場情報パネル（下部） -->
+<div id="info-panel"></div>
+
+<!-- YouTube プレイヤー（右下） -->
+<div id="yt-container"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
